@@ -63,7 +63,7 @@ class AcademicAssistanceTest extends TestCase
             ->get("/api/v1/assistance/attachments/{$attachmentId}/download")
             ->assertForbidden();
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $expertUser = User::factory()->create();
         $expertResponse = $this->actingAs($admin)->postJson('/api/v1/assistance/admin/experts', [
             'user_id' => $expertUser->id,

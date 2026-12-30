@@ -88,7 +88,7 @@ class PaymentsReviewsNotificationsTest extends TestCase
         ])->assertCreated()
             ->json('data');
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->patchJson('/api/v1/payments/admin/'.$payment['id'].'/confirm-cash')
             ->assertOk()
@@ -123,7 +123,7 @@ class PaymentsReviewsNotificationsTest extends TestCase
         $this->getJson('/api/v1/admin/dashboard/summary')->assertForbidden();
         $this->getJson('/api/v1/admin/audit-logs')->assertForbidden();
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->patchJson('/api/v1/payments/admin/'.$payment['id'].'/confirm-cash')
             ->assertOk();
@@ -151,7 +151,7 @@ class PaymentsReviewsNotificationsTest extends TestCase
             ->assertJsonPath('data.amount', '4200.00')
             ->json('data');
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->patchJson('/api/v1/payments/admin/'.$payment['id'].'/confirm-cash')
             ->assertOk();
@@ -210,7 +210,7 @@ class PaymentsReviewsNotificationsTest extends TestCase
             ->assertJsonPath('unread_count', 0);
 
         $this->actingAs($student)->getJson('/api/v1/admin/dashboard/summary')->assertForbidden();
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->getJson('/api/v1/admin/dashboard/summary')
             ->assertOk()

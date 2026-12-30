@@ -11,7 +11,6 @@ use App\Modules\Universities\Models\Programme;
 use App\Modules\Universities\Models\University;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use RuntimeException;
 
 class MzumbeSeeder extends Seeder
 {
@@ -83,23 +82,18 @@ class MzumbeSeeder extends Seeder
             }
         }
 
-        $adminPassword = (string) config('kampasi.admin.password', '');
-        if ($adminPassword === '') {
-            if (app()->environment('production')) {
-                throw new RuntimeException('Set KAMPASI_ADMIN_PASSWORD before seeding a production database.');
-            }
+        $adminEmail = trim((string) env('ADMIN_EMAIL', ''));
+        $adminPassword = (string) env('ADMIN_PASSWORD', '');
+        if ($adminEmail === '' || $adminPassword === '') {
+            $this->command?->info('Admin user was not seeded. Run `php artisan kampasi:create-admin` to create one securely.');
 
-            $adminPassword = 'password123';
-        }
-
-        if (app()->environment('production') && hash_equals('password123', $adminPassword)) {
-            throw new RuntimeException('KAMPASI_ADMIN_PASSWORD must not use the local development default.');
+            return;
         }
 
         $admin = User::query()->updateOrCreate(
-            ['email' => config('kampasi.admin.email', 'admin@kampasi.co.tz')],
+            ['email' => $adminEmail],
             [
-                'name' => 'Kampasi Admin',
+                'name' => trim((string) env('ADMIN_NAME', '')) ?: 'Kampasi Admin',
                 'phone' => null,
                 'password' => Hash::make($adminPassword),
                 'is_active' => true,

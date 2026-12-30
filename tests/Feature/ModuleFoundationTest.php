@@ -175,7 +175,7 @@ class ModuleFoundationTest extends TestCase
             ->assertJsonPath('data.programmes.0.status', Programme::STATUS_PENDING)
             ->assertJsonPath('data.courses.0.status', Course::STATUS_PENDING);
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->getJson('/api/v1/admin/pending-approvals')
             ->assertOk()

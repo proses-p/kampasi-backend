@@ -32,12 +32,12 @@ class FoodMarketplaceSeeder extends Seeder
         }
 
         $university = University::query()->where('short_name', 'MU')->firstOrFail();
-        $vendorUser = User::query()->updateOrCreate(
-            ['email' => 'maekani@kampasi.co.tz'],
+        $vendorUser = User::query()->firstOrCreate(
+            ['email' => 'maekani@example.test'],
             [
                 'name' => 'Maekani Cafeteria',
                 'phone' => '+255700000004',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make(Str::password(64)),
                 'is_active' => true,
             ],
         );

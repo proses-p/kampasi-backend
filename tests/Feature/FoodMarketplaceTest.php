@@ -118,7 +118,7 @@ class FoodMarketplaceTest extends TestCase
             ->getJson('/api/v1/food/vendor/orders?status=completed')
             ->assertOk()
             ->assertJsonPath('data.0.id', $orderId);
-        $this->actingAs(User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail())
+        $this->actingAs(User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail())
             ->getJson('/api/v1/food/admin/orders')
             ->assertOk()
             ->assertJsonPath('data.0.id', $orderId);
@@ -165,7 +165,7 @@ class FoodMarketplaceTest extends TestCase
         $this->actingAs($vendorUser)->deleteJson("/api/v1/food/vendor/items/{$itemId}")->assertOk();
         Storage::disk('public')->assertMissing($imagePath);
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $newVendorUser = User::factory()->create();
         $university = University::query()->where('short_name', 'MU')->firstOrFail();
         $registeredVendor = $this->actingAs($admin)->postJson('/api/v1/food/admin/vendors', [
@@ -215,7 +215,7 @@ class FoodMarketplaceTest extends TestCase
             ->assertOk()
             ->assertJsonMissing(['slug' => 'contributor-cafe']);
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($contributor)
             ->patchJson("/api/v1/food/admin/vendors/{$vendorId}/verify")
             ->assertForbidden();
@@ -244,7 +244,7 @@ class FoodMarketplaceTest extends TestCase
             'contact_phone' => '+255700000020',
         ])->assertCreated()->json('data');
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->patchJson("/api/v1/food/admin/vendors/{$vendor['id']}/reject", [
                 'rejection_reason' => 'Please provide a current campus operating permit.',

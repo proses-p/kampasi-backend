@@ -61,7 +61,7 @@ class AcademicLibraryTest extends TestCase
             ->assertOk()
             ->assertJsonMissing(['id' => $materialId]);
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->patchJson("/api/v1/library/admin/materials/{$materialId}/approve")
             ->assertOk()
@@ -126,7 +126,7 @@ class AcademicLibraryTest extends TestCase
         $programme = $university->programmes()->where('code', 'ITS')->firstOrFail();
         $course = $programme->courses()->where('code', 'ITS101')->firstOrFail();
         $category = MaterialCategory::query()->where('slug', 'lecture-notes')->firstOrFail();
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $filePath = 'academic_materials/premium-notes.pdf';
         Storage::disk('local')->put($filePath, 'private premium content');
 
@@ -194,7 +194,7 @@ class AcademicLibraryTest extends TestCase
         $itsYearTwo = $its->courses()->where('year_of_study', 2)->firstOrFail();
         $bbaYearTwo = $bba->courses()->where('year_of_study', 2)->firstOrFail();
         $category = MaterialCategory::query()->where('slug', 'lecture-notes')->firstOrFail();
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
 
         $yearOneMaterial = $this->createApprovedMaterial($admin, $university, $its, $itsYearOne, $category, 'ITS year one');
         $matchedMaterial = $this->createApprovedMaterial($admin, $university, $its, $itsYearTwo, $category, 'ITS year two');

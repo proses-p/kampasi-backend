@@ -75,7 +75,7 @@ class CreativeStudioTest extends TestCase
             ->get("/api/v1/studio/attachments/{$attachmentId}/download")
             ->assertForbidden();
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $designerUser = User::factory()->create();
         $designerResponse = $this->actingAs($admin)->postJson('/api/v1/studio/admin/designers', [
             'user_id' => $designerUser->id,

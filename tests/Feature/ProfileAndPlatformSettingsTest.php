@@ -142,7 +142,7 @@ class ProfileAndPlatformSettingsTest extends TestCase
             'settings' => ['premium_monthly_price' => 4000],
         ])->assertForbidden();
 
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $this->actingAs($admin)
             ->getJson('/api/v1/admin/settings')
             ->assertOk()
@@ -180,7 +180,7 @@ class ProfileAndPlatformSettingsTest extends TestCase
     public function test_admin_can_toggle_free_launch_mode_and_auth_me_exposes_it(): void
     {
         $this->seedPlatform();
-        $admin = User::query()->where('email', 'admin@kampasi.co.tz')->firstOrFail();
+        $admin = User::query()->where('email', env('ADMIN_EMAIL'))->firstOrFail();
         $contributor = User::factory()->create();
         $contributor->roles()->attach(Role::query()->where('name', 'contributor')->firstOrFail());
 
