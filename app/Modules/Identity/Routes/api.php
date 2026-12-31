@@ -13,6 +13,7 @@ Route::prefix('auth')->controller(AuthController::class)->group(function (): voi
 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/me', 'me');
+        Route::post('/ping', 'ping');
         Route::post('/logout', 'logout');
         Route::patch('/profile', [ProfileController::class, 'update']);
         Route::patch('/password', [ProfileController::class, 'updatePassword']);

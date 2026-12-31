@@ -86,6 +86,14 @@ class AuthController extends Controller
         ]);
     }
 
+    public function ping(): JsonResponse
+    {
+        return response()->json([
+            'status' => 'alive',
+            'expires_in_minutes' => config('kampasi.session_inactivity_minutes', 30),
+        ]);
+    }
+
     public function logout(Request $request): JsonResponse
     {
         $token = $request->user()->currentAccessToken();
